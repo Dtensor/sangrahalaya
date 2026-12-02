@@ -1,51 +1,461 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Sangrahalaya</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Sans:wght@400;500&display=swap">
+<meta name="color-scheme" content="light dark">
+<title>Sangrahalaya · a museum of making</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-:root{--bg:#f1f0ec;--card:#fbfaf7;--ink:#1c1d20;--muted:#62646b;--line:#dcd8cf;--accent:#23457a;--warm:#8a3b1c}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121417;--card:#1a1d21;--ink:#ecebe6;--muted:#9a9ca3;--line:#2c3036;--accent:#8fb0e6;--warm:#e39a74}}
-:root[data-theme="dark"]{--bg:#121417;--card:#1a1d21;--ink:#ecebe6;--muted:#9a9ca3;--line:#2c3036;--accent:#8fb0e6;--warm:#e39a74}
+:root{
+  --bg:#f1f0ec;--panel:#fbfaf7;--panel-2:#f4f2ed;--ink:#1c1d20;--muted:#5f636b;--line:#dcd9d1;
+  --brass:#8c6a22;--brass-hi:#c9a24e;--brass-soft:rgba(140,106,34,.32);
+  --marble-1:#fbfaf7;--marble-2:#ebe8e0;--marble-3:#d9d4c8;
+  --navy:#23457a;--terra:#8a3b1c;
+  --built:#2f5d46;--conceived:#4b3a63;--forged:#8a3b1c;--qualified:#23457a;
+  --velvet:#7d1d27;
+  --shadow:0 24px 60px -28px rgba(28,29,32,.35),0 2px 6px rgba(28,29,32,.06);
+  --display:'Marcellus','Trajan Pro',Georgia,serif;
+  --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --deva:'Noto Serif Devanagari','Kohinoor Devanagari','Devanagari Sangam MN',serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#121417;--panel:#1a1d22;--panel-2:#20242a;--ink:#ebe8e1;--muted:#a3a6ad;--line:#2f343b;
+  --brass:#d6b25e;--brass-hi:#e8cd85;--brass-soft:rgba(214,178,94,.32);
+  --marble-1:#262a30;--marble-2:#1f2328;--marble-3:#171a1e;
+  --navy:#9dbbef;--terra:#e39a74;
+  --built:#7cc59f;--conceived:#b9a3dc;--forged:#e39a74;--qualified:#9dbbef;
+  --velvet:#c4505c;--shadow:0 24px 60px -28px rgba(0,0,0,.7)}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#121417;--panel:#1a1d22;--panel-2:#20242a;--ink:#ebe8e1;--muted:#a3a6ad;--line:#2f343b;
+  --brass:#d6b25e;--brass-hi:#e8cd85;--brass-soft:rgba(214,178,94,.32);
+  --marble-1:#262a30;--marble-2:#1f2328;--marble-3:#171a1e;
+  --navy:#9dbbef;--terra:#e39a74;
+  --built:#7cc59f;--conceived:#b9a3dc;--forged:#e39a74;--qualified:#9dbbef;
+  --velvet:#c4505c;--shadow:0 24px 60px -28px rgba(0,0,0,.7)}
+[hidden]{display:none!important}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
-main{width:100%;max-width:1040px;margin:0 auto;padding:clamp(40px,9vh,96px) 16px 48px;flex:1}
-.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--muted)}
-h1{font:400 clamp(40px,7vw,72px)/1.02 Marcellus,serif;margin:.25em 0 .3em}
-.lede{max-width:56ch;color:var(--muted);font-size:18px;margin:0 0 44px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-a.room{position:relative;display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 26px 26px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
-a.room:hover,a.room:focus-visible{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(0,0,0,.35)}
-a.room::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--c)}
-.arch{width:64px;height:78px;border:1.5px solid var(--c);border-radius:32px 32px 4px 4px;margin-bottom:22px;display:grid;place-items:center;font:22px Marcellus,serif;color:var(--c)}
-h2{font:400 28px/1.15 Marcellus,serif;margin:0 0 4px}
-.dev{font-size:13px;color:var(--muted);margin:0 0 14px}
-.room p{margin:0 0 20px;color:var(--muted)}
-.go{font-weight:500;color:var(--c)}
-footer{max-width:1040px;margin:0 auto;padding:0 16px 32px;width:100%;font-size:13px;color:var(--muted)}
-@media (prefers-reduced-motion:reduce){a.room{transition:none}}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(1200px 600px at 50% -10%,var(--panel) 0%,transparent 70%),
+    radial-gradient(900px 500px at 10% 60%,rgba(140,106,34,.05),transparent 70%),
+    radial-gradient(900px 500px at 90% 80%,rgba(35,69,122,.05),transparent 70%),
+    var(--bg);
+  min-height:100vh}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:4px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--panel);border:1px solid var(--brass);padding:10px 14px;z-index:10;text-decoration:none;font-weight:500}
+.skip:focus{top:12px}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono)}
+
+/* ---------- Top rail ---------- */
+.rail{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:18px 0;font:12px/1.4 var(--mono);color:var(--muted);letter-spacing:.06em}
+.rail b{font-weight:500;color:var(--brass)}
+
+/* ---------- Facade ---------- */
+.entrance{position:relative;max-width:1000px;margin:clamp(18px,4vh,40px) auto 0;padding:0 clamp(0px,2vw,20px)}
+.pediment{display:block;width:100%;height:auto;overflow:visible}
+.pediment .stone{fill:var(--marble-1)}
+.pediment .stone-2{fill:var(--marble-2)}
+.pediment .b{stroke:var(--brass);fill:none}
+.pediment .bf{fill:var(--brass)}
+.colonnade{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(10px,3vw,40px);margin:0 3.2%;padding:0 clamp(6px,2vw,24px);
+  background:linear-gradient(180deg,rgba(0,0,0,.035),transparent 40px),linear-gradient(90deg,transparent,var(--panel-2) 18%,var(--panel-2) 82%,transparent)}
+.cols{display:flex;gap:clamp(10px,2.4vw,34px);padding-top:16px;padding-bottom:12px}
+.col{position:relative;width:clamp(16px,3.6vw,46px);margin-top:18px;margin-bottom:14px;
+  background:
+    repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 1px,transparent 1px 7px),
+    linear-gradient(90deg,var(--marble-3),var(--marble-1) 32%,var(--marble-2) 66%,var(--marble-3));
+  box-shadow:inset 1px 0 0 var(--brass-soft),inset -1px 0 0 var(--brass-soft)}
+.col::before,.col::after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:150%;background:linear-gradient(180deg,var(--marble-1),var(--marble-2))}
+.col::before{top:-18px;height:18px;border-top:2px solid var(--brass);border-bottom:1px solid var(--brass-soft);border-radius:2px 2px 40% 40%/2px 2px 60% 60%;
+  box-shadow:inset 0 -4px 0 rgba(140,106,34,.12)}
+.col::after{bottom:-14px;height:14px;width:160%;border-top:1px solid var(--brass-soft);border-bottom:2px solid var(--brass);border-radius:30% 30% 2px 2px/60% 60% 2px 2px}
+.titleblock{text-align:center;padding:clamp(24px,4.5vh,48px) 0 clamp(26px,4.5vh,44px);min-width:0}
+.eyebrow{margin:0 0 14px;font:500 12px/1.4 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+h1{margin:0;padding-bottom:.06em;font:400 clamp(28px,5.6vw,80px)/1.1 var(--display);letter-spacing:.04em;color:var(--ink);text-shadow:0 1px 0 var(--panel),0 2px 0 var(--brass-soft);white-space:nowrap}
+.deva{margin:10px 0 0;font:400 clamp(22px,3.2vw,34px)/1.3 var(--deva);color:var(--brass);letter-spacing:.02em}
+.rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px auto 16px;color:var(--brass);max-width:340px}
+.rule::before,.rule::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--brass))}
+.rule::after{background:linear-gradient(270deg,transparent,var(--brass))}
+.rule svg{width:14px;height:14px;flex:none}
+.tagline{margin:0;font:400 clamp(20px,2.6vw,28px)/1.25 var(--display);letter-spacing:.08em}
+.lede{margin:16px auto 0;max-width:52ch;color:var(--muted);font-size:clamp(15px,1.6vw,17px)}
+.steps{margin:0;display:grid;justify-items:center}
+.steps i{display:block;height:11px;background:linear-gradient(180deg,var(--marble-1),var(--marble-2));border-top:1px solid var(--brass-soft);box-shadow:0 1px 0 var(--marble-3)}
+.steps i:nth-child(1){width:95%;border-top:2px solid var(--brass)}
+.steps i:nth-child(2){width:97.5%}
+.steps i:nth-child(3){width:100%;height:13px;box-shadow:0 14px 30px -18px rgba(0,0,0,.35)}
+
+/* ---------- Section headings ---------- */
+.sect{margin:clamp(48px,8vh,88px) 0 0}
+.sect-head{text-align:center;margin:0 auto 30px;max-width:640px}
+.sect-head h2{margin:0;font:400 clamp(26px,3.2vw,36px)/1.15 var(--display);letter-spacing:.05em}
+.sect-head p{margin:8px 0 0;color:var(--muted)}
+
+/* ---------- Portals ---------- */
+.portals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px);align-items:stretch;position:relative}
+.portal{--c:var(--navy);--deep:#14284a;--mid:#2c5590;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:inherit;border-radius:14px;outline-offset:8px}
+.portal.prints{--c:var(--terra);--deep:#4d1d0b;--mid:#9a4824}
+.frame{position:relative;width:min(100%,360px);padding:16px 16px 0;border-radius:999px 999px 0 0;
+  background:linear-gradient(90deg,var(--marble-3),var(--marble-1) 22%,var(--marble-2) 70%,var(--marble-3));
+  box-shadow:inset 0 0 0 1px var(--brass-soft),var(--shadow)}
+.frame::before{content:"";position:absolute;top:-8px;left:50%;width:30px;height:34px;transform:translateX(-50%);
+  background:linear-gradient(180deg,var(--brass-hi),var(--brass));clip-path:polygon(0 0,100% 0,78% 100%,22% 100%);z-index:2}
+.door{position:relative;aspect-ratio:5/6;border-radius:999px 999px 0 0;overflow:hidden;
+  background:radial-gradient(120% 80% at 50% 18%,var(--mid) 0%,var(--deep) 75%);
+  box-shadow:inset 0 0 0 2px var(--brass-hi),inset 0 0 0 6px rgba(0,0,0,.18),inset 0 -40px 60px -30px rgba(0,0,0,.45)}
+.door::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 100%,rgba(255,236,190,.28),transparent 70%);opacity:.55;transition:opacity .5s}
+.door svg{position:absolute;inset:8% 8% 4%;width:84%;height:88%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.portal:hover .door::after,.portal:focus-visible .door::after{opacity:1}
+.portal:hover .door svg,.portal:focus-visible .door svg{transform:translateY(-4px) scale(1.02)}
+.portal:focus-visible{outline:3px solid var(--brass)}
+.plinth{width:min(100%,400px);height:14px;background:linear-gradient(180deg,var(--marble-1),var(--marble-3));border-top:2px solid var(--brass);box-shadow:0 10px 22px -14px rgba(0,0,0,.4)}
+.plaque{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;width:min(100%,440px);margin-top:18px;padding:22px 24px 22px;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:4px;
+  box-shadow:inset 0 0 0 5px var(--panel),inset 0 0 0 6px var(--brass-soft),var(--shadow)}
+.plaque .no{font:500 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--c)}
+.plaque h3{margin:8px 0 2px;font:400 clamp(24px,2.6vw,30px)/1.15 var(--display);letter-spacing:.04em}
+.plaque .sub{margin:0 0 12px;font-size:14px;color:var(--muted)}
+.plaque .sub span{font-family:var(--deva);color:var(--brass)}
+.plaque p.desc{margin:0 0 16px;color:var(--muted);font-size:15px}
+.stats{display:flex;justify-content:center;gap:4px 22px;flex-wrap:wrap;margin:0 0 16px;padding:12px 0;border-block:1px solid var(--line)}
+.stat{display:flex;flex-direction:column;align-items:center;min-width:64px}
+.stat b{font:400 28px/1.1 var(--display);color:var(--c);font-variant-numeric:lining-nums}
+.stat small{font:11px/1.4 var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.wings{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.wings li{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--panel-2);font-size:13px;font-weight:500}
+.wings i{width:9px;height:9px;border-radius:50%;background:var(--w)}
+.wings em{font:11.5px var(--mono);font-style:normal;color:var(--muted)}
+.go{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--c);color:#fff;font-weight:600;letter-spacing:.02em;transition:gap .3s,filter .3s}
+:root:not([data-theme="light"]) .go{color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .go{color:#121417}}
+:root[data-theme="dark"] .go{color:#121417}
+.portal:hover .go,.portal:focus-visible .go{gap:14px;filter:brightness(1.08)}
+
+/* velvet rope */
+.rope{display:block;width:min(100%,720px);height:auto;margin:30px auto 0}
+.rope .post{fill:var(--brass)}
+.rope .cord{stroke:var(--velvet);fill:none}
+
+/* ---------- Recently added ---------- */
+.recent ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.recent a{display:flex;flex-direction:column;gap:6px;min-height:44px;height:100%;padding:16px 18px 16px 20px;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--w,var(--brass));border-radius:4px;transition:transform .3s,box-shadow .3s}
+.recent a:hover,.recent a:focus-visible{transform:translateY(-2px);box-shadow:var(--shadow)}
+.recent .acc{font:11px/1.3 var(--mono);color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.recent .t{font:400 18px/1.3 var(--display);letter-spacing:.02em;overflow-wrap:anywhere}
+
+/* ---------- How to visit ---------- */
+.visit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.visit li{position:relative;padding:22px 18px 20px;text-align:center;background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid var(--line);border-radius:4px;
+  box-shadow:inset 0 0 0 4px var(--panel),inset 0 0 0 5px var(--brass-soft)}
+.visit li::before,.visit li::after{content:"";position:absolute;top:10px;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--brass-hi),var(--brass))}
+.visit li::before{left:10px}.visit li::after{right:10px}
+.visit h3{margin:0 0 8px;font:400 19px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--brass)}
+.visit p{margin:0;color:var(--muted);font-size:14.5px}
+kbd{display:inline-block;min-width:1.7em;padding:1px 6px;margin:0 1px;font:500 12px/1.5 var(--mono);text-align:center;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px}
+
+/* ---------- Footer ---------- */
+footer{margin-top:clamp(56px,9vh,96px);border-top:1px solid var(--line);background:var(--panel-2)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-block:22px 30px;color:var(--muted);font-size:14px}
+footer .mono{font-size:12px}
+
+/* ---------- Motion ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.28s}
+.orbit{transform-box:view-box;transform-origin:100px 92px;animation:spin 90s linear infinite}
+.orbit.r2{animation-duration:140s;animation-direction:reverse}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .portal:hover .door svg,.portal:focus-visible .door svg,.recent a:hover,.recent a:focus-visible{transform:none}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:860px){
+  .visit{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  .portals{grid-template-columns:minmax(0,1fr);gap:48px}
+  .cols .col:nth-child(2){display:none}
+  .frame{width:min(86%,320px)}
+}
+@media (max-width:440px){
+  .wrap{padding:0 16px}
+  .colonnade{gap:8px;padding:0 6px}
+  .rail{justify-content:center;text-align:center}
+  .eyebrow{letter-spacing:.12em;font-size:11px}
+  .eyebrow .wide{display:none}
+  h1{font-size:clamp(28px,8.2vw,34px)}
+  .visit{grid-template-columns:minmax(0,1fr)}
+  .plaque{padding:20px 16px}
+}
 </style>
-<main>
-  <div class="eyebrow">संग्रहालय · a museum of making</div>
-  <h1>Sangrahalaya</h1>
-  <p class="lede">Two walkable halls. One holds every app in the estate, each shown as a working machine. The other holds everything designed, forged and printed.</p>
-  <div class="grid">
-    <a class="room" href="yantra/" style="--c:var(--accent)">
-      <div class="arch">य</div>
-      <h2>Yantra Sangrahalaya</h2>
-      <div class="dev">यन्त्र · the museum of apps</div>
-      <p>Hundreds of apps in seven halls around a domed rotunda. Each exhibit is built from what the app takes in, what it does and what it makes.</p>
-      <span class="go">Enter the rotunda →</span>
-    </a>
-    <a class="room" href="prints/" style="--c:var(--warm)">
-      <div class="arch">स</div>
-      <h2>Sangrahalaya</h2>
-      <div class="dev">the museum of made things</div>
-      <p>Built products, conceived designs, forged parts and qualified capabilities, each with its record of how it was made.</p>
-      <span class="go">Walk the wings →</span>
-    </a>
+</head>
+<body>
+<a class="skip" href="#doors">Skip to the museums</a>
+
+<div class="wrap">
+  <div class="rail"><span><b>Sangrahalaya</b> · public edition</span><span id="asof" hidden></span></div>
+
+  <header class="entrance rise">
+    <svg class="pediment" viewBox="0 0 1000 210" aria-hidden="true" focusable="false">
+      <polygon class="stone" points="24,152 500,22 976,152"/>
+      <polygon class="b" stroke-width="3" points="24,152 500,22 976,152"/>
+      <polygon class="stone-2" points="96,142 500,42 904,142"/>
+      <polygon class="b" stroke-width="1.2" points="96,142 500,42 904,142"/>
+      <!-- oculus with rays -->
+      <g transform="translate(500 106)">
+        <g class="b" stroke-width="1.2" opacity=".8">
+          <line x1="0" y1="-30" x2="0" y2="-46"/><line x1="21" y1="-21" x2="33" y2="-33"/><line x1="-21" y1="-21" x2="-33" y2="-33"/>
+          <line x1="30" y1="0" x2="120" y2="0"/><line x1="-30" y1="0" x2="-120" y2="0"/>
+          <line x1="28" y1="-11" x2="90" y2="-30"/><line x1="-28" y1="-11" x2="-90" y2="-30"/>
+        </g>
+        <circle r="26" class="stone"/>
+        <circle r="26" class="b" stroke-width="2.4"/>
+        <circle r="18" class="b" stroke-width="1"/>
+        <circle r="4" class="bf"/>
+      </g>
+      <!-- laurel tips -->
+      <g class="b" stroke-width="1.2" opacity=".7">
+        <path d="M250 128c20-10 40-12 60-8M250 128c18-2 34 4 48 14"/>
+        <path d="M750 128c-20-10-40-12-60-8M750 128c-18-2-34 4-48 14"/>
+      </g>
+      <!-- cornice + frieze -->
+      <rect class="stone" x="8" y="152" width="984" height="18"/>
+      <line class="b" stroke-width="2.4" x1="8" y1="152" x2="992" y2="152"/>
+      <line class="b" stroke-width="1" x1="8" y1="170" x2="992" y2="170"/>
+      <rect class="stone-2" x="32" y="170" width="936" height="34"/>
+      <g class="bf" opacity=".55">
+        <rect x="52" y="176" width="6" height="22"/><rect x="62" y="176" width="6" height="22"/>
+        <rect x="932" y="176" width="6" height="22"/><rect x="942" y="176" width="6" height="22"/>
+      </g>
+      <text x="500" y="193.5" text-anchor="middle" font-family="Marcellus, Georgia, serif" font-size="14" letter-spacing="7" class="bf">MVSEVM · OF · MAKING</text>
+      <line class="b" stroke-width="1.6" x1="32" y1="204" x2="968" y2="204"/>
+    </svg>
+    <div class="colonnade">
+      <div class="cols" aria-hidden="true"><span class="col"></span><span class="col"></span></div>
+      <div class="titleblock">
+        <p class="eyebrow">Welcome<span class="wide"> · two halls under one roof</span></p>
+        <h1>Sangrahalaya</h1>
+        <p class="deva" lang="hi">संग्रहालय</p>
+        <div class="rule" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0 14 7 7 14 0 7Z" fill="currentColor"/></svg></div>
+        <p class="tagline">A museum of making</p>
+        <p class="lede">Two walkable halls. One holds every app in the estate, each shown as a working machine. The other holds everything built, conceived, forged and qualified.</p>
+      </div>
+      <div class="cols" aria-hidden="true"><span class="col"></span><span class="col"></span></div>
+    </div>
+    <div class="steps" aria-hidden="true"><i></i><i></i><i></i></div>
+  </header>
+
+  <section class="sect" id="doors" aria-labelledby="doors-h">
+    <div class="sect-head">
+      <p class="eyebrow">Choose a door</p>
+      <h2 id="doors-h">The two museums</h2>
+    </div>
+    <div class="portals">
+      <a class="portal yantra rise d1" href="yantra/index.html">
+        <div class="frame" aria-hidden="true">
+          <div class="door">
+            <svg viewBox="0 0 200 200" focusable="false">
+              <g fill="none" stroke="#e7cf8a" stroke-linecap="round">
+                <circle cx="100" cy="92" r="62" stroke-width="2.2"/>
+                <g class="orbit"><ellipse cx="100" cy="92" rx="62" ry="20" stroke-width="1.6" transform="rotate(-24 100 92)"/></g>
+                <g class="orbit r2"><ellipse cx="100" cy="92" rx="20" ry="62" stroke-width="1.4" transform="rotate(30 100 92)"/></g>
+                <ellipse cx="100" cy="92" rx="62" ry="10" stroke-width="1" opacity=".7"/>
+                <line x1="100" y1="24" x2="100" y2="160" stroke-width="1.4"/>
+                <path d="M100 160c-12 6-22 14-26 24h52c-4-10-14-18-26-24z" fill="#c9a24e" stroke="none"/>
+                <rect x="66" y="184" width="68" height="5" rx="1.5" fill="#e7cf8a" stroke="none"/>
+              </g>
+              <circle cx="100" cy="92" r="11" fill="#f5e3a8"/>
+              <circle cx="100" cy="92" r="17" fill="#f5e3a8" opacity=".18"/>
+              <g fill="#f5e3a8">
+                <circle cx="150" cy="70" r="4.5"/><circle cx="55" cy="108" r="3.5"/><circle cx="116" cy="38" r="3"/>
+              </g>
+              <g fill="#cfe0ff" opacity=".7">
+                <circle cx="30" cy="30" r="1.2"/><circle cx="172" cy="40" r="1"/><circle cx="160" cy="140" r="1.2"/><circle cx="36" cy="150" r="1"/><circle cx="60" cy="20" r=".9"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="plinth" aria-hidden="true"></div>
+        <div class="plaque">
+          <div class="no">Hall I · Yantra</div>
+          <h3>Yantra Sangrahalaya</h3>
+          <p class="sub"><span lang="hi">यन्त्र संग्रहालय</span> · the museum of apps</p>
+          <p class="desc">Every app in seven halls around a domed rotunda. Each exhibit is built from what the app takes in, what it does and what it makes.</p>
+          <div class="stats" data-need="apps halls running">
+            <div class="stat" data-wrap="apps"><b data-stat="apps"></b><small>apps</small></div>
+            <div class="stat" data-wrap="halls"><b data-stat="halls"></b><small>halls</small></div>
+            <div class="stat" data-wrap="running"><b data-stat="running"></b><small>running</small></div>
+          </div>
+          <span class="go">Enter the rotunda <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+
+      <a class="portal prints rise d2" href="prints/index.html">
+        <div class="frame" aria-hidden="true">
+          <div class="door">
+            <svg viewBox="0 0 200 200" focusable="false">
+              <!-- picture rail -->
+              <line x1="0" y1="34" x2="200" y2="34" stroke="#e7cf8a" stroke-width="1.6"/>
+              <g stroke="#e7cf8a" stroke-width=".9" opacity=".8">
+                <line x1="100" y1="34" x2="100" y2="52"/><line x1="40" y1="34" x2="40" y2="86"/><line x1="160" y1="34" x2="160" y2="86"/>
+              </g>
+              <!-- central large frame -->
+              <rect x="62" y="52" width="76" height="92" fill="#d9b25a"/>
+              <rect x="67" y="57" width="66" height="82" fill="none" stroke="#f5e3a8" stroke-width="1.2"/>
+              <rect x="72" y="62" width="56" height="72" fill="#2f5d46"/>
+              <path d="M72 120l16-22 12 14 10-10 18 18v14H72z" fill="#7fae8f"/>
+              <circle cx="112" cy="78" r="6" fill="#f5e3a8"/>
+              <!-- left frames -->
+              <rect x="20" y="86" width="40" height="34" fill="#d9b25a"/>
+              <rect x="25" y="91" width="30" height="24" fill="#4b3a63"/>
+              <path d="M30 110 40 96l10 14z" fill="#b9a3dc"/>
+              <rect x="24" y="128" width="32" height="40" fill="#d9b25a"/>
+              <rect x="28" y="132" width="24" height="32" fill="#23457a"/>
+              <circle cx="40" cy="148" r="7" fill="none" stroke="#cfe0ff" stroke-width="1.4"/>
+              <!-- right frames -->
+              <rect x="140" y="86" width="40" height="34" fill="#d9b25a"/>
+              <rect x="145" y="91" width="30" height="24" fill="#5e2611"/>
+              <path d="M150 108h20M150 102h14M150 96h18" stroke="#f0b48f" stroke-width="2"/>
+              <ellipse cx="160" cy="146" rx="18" ry="22" fill="#d9b25a"/>
+              <ellipse cx="160" cy="146" rx="13" ry="17" fill="#3a2a10"/>
+              <path d="M152 150c4-8 12-8 16 0" stroke="#f5e3a8" stroke-width="1.4" fill="none"/>
+              <!-- bench + floor -->
+              <line x1="0" y1="178" x2="200" y2="178" stroke="#e7cf8a" stroke-width="1" opacity=".6"/>
+              <rect x="74" y="164" width="52" height="7" rx="2" fill="#7d1d27"/>
+              <rect x="78" y="171" width="4" height="9" fill="#c9a24e"/><rect x="118" y="171" width="4" height="9" fill="#c9a24e"/>
+            </svg>
+          </div>
+        </div>
+        <div class="plinth" aria-hidden="true"></div>
+        <div class="plaque">
+          <div class="no">Hall II · Made things</div>
+          <h3>Sangrahalaya</h3>
+          <p class="sub">the museum of made things</p>
+          <p class="desc">Four wings of products, designs, parts and capabilities, each with its record of how it was made.</p>
+          <div class="stats" data-need="exhibits">
+            <div class="stat" data-wrap="exhibits"><b data-stat="exhibits"></b><small>exhibits</small></div>
+          </div>
+          <ul class="wings" aria-label="Wings">
+            <li style="--w:var(--built)"><i aria-hidden="true"></i>Built <em data-wing="built"></em></li>
+            <li style="--w:var(--conceived)"><i aria-hidden="true"></i>Conceived <em data-wing="conceived"></em></li>
+            <li style="--w:var(--forged)"><i aria-hidden="true"></i>Forged <em data-wing="forged"></em></li>
+            <li style="--w:var(--qualified)"><i aria-hidden="true"></i>Qualified <em data-wing="qualified"></em></li>
+          </ul>
+          <span class="go">Walk the wings <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+    </div>
+    <svg class="rope" viewBox="0 0 720 60" aria-hidden="true" focusable="false">
+      <path class="cord" stroke-width="5" stroke-linecap="round" d="M20 16C120 52 240 52 360 16C480 52 600 52 700 16"/>
+      <g class="post">
+        <circle cx="20" cy="12" r="7"/><rect x="17" y="12" width="6" height="40"/><rect x="8" y="50" width="24" height="5" rx="2"/>
+        <circle cx="360" cy="12" r="7"/><rect x="357" y="12" width="6" height="40"/><rect x="348" y="50" width="24" height="5" rx="2"/>
+        <circle cx="700" cy="12" r="7"/><rect x="697" y="12" width="6" height="40"/><rect x="688" y="50" width="24" height="5" rx="2"/>
+      </g>
+    </svg>
+  </section>
+
+  <section class="sect recent" id="recent" aria-labelledby="recent-h" hidden>
+    <div class="sect-head">
+      <p class="eyebrow">New acquisitions</p>
+      <h2 id="recent-h">Recently added</h2>
+    </div>
+    <ol id="recent-list"></ol>
+  </section>
+
+  <section class="sect" aria-labelledby="visit-h">
+    <div class="sect-head">
+      <p class="eyebrow">Visitor information</p>
+      <h2 id="visit-h">How to visit</h2>
+    </div>
+    <ul class="visit">
+      <li><h3>Walk</h3><p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or the arrow keys</p></li>
+      <li><h3>Look</h3><p>Drag to look around</p></li>
+      <li><h3>Examine</h3><p>Click an exhibit; <kbd>Esc</kbd> closes it</p></li>
+      <li><h3>On a phone</h3><p>Phones open the catalogue</p></li>
+    </ul>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>This public edition leaves out private locations and launch details.</span>
+    <span class="mono" id="foot-asof">संग्रहालय · a museum of making</span>
   </div>
-</main>
-<footer>Walk with WASD or the arrow keys, drag to look, and click to glide. Works on phones too. This public edition leaves out private locations and launch details.</footer>
+</footer>
+
+<script>
+const LOBBY={"apps": 708, "halls": 7, "running": 69, "exhibits": 597, "wings": {"built": 217, "conceived": 359, "forged": 17, "qualified": 4}, "generated": "2026-12-02", "newest": [{"title": "2026-10-07-antar-49-suez-to-cape-capacity-rerouting-is-addi", "museum": "prints", "wing": "built", "href": "prints/index.html#nd-2026-10-07-antar-49-suez-to-cape-capacity-rerouti"}, {"title": "Geospatial Procurement Heatmap", "museum": "prints", "wing": "built", "href": "prints/index.html#mv-geospatial-procurement-heatmap"}, {"title": "avencera/homebased", "museum": "prints", "wing": "built", "href": "prints/index.html#gh-avencera-homebased"}, {"title": "Rank Every Nidhi Idea Instantly", "museum": "prints", "wing": "built", "href": "prints/index.html#nd-mechanism-bdh-cq-uses-recurrent-latent-reasoning"}, {"title": "Defense Signal Desk — maverick military-spending insights", "museum": "prints", "wing": "built", "href": "prints/index.html#mv-ai-optimized-military-spending-insights"}, {"title": "Magpie Taste Audit", "museum": "prints", "wing": "built", "href": "prints/index.html#gh-subclip-app-community-video-editing-skills"}]};
+(function () {
+  'use strict';
+  const L = LOBBY && typeof LOBBY === 'object' ? LOBBY : null;
+  const fmt = new Intl.NumberFormat('en');
+  const num = (v) => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? fmt.format(v) : null);
+
+  // Portal counts: hide any stat without a usable number; hide the row if empty.
+  document.querySelectorAll('[data-stat]').forEach((el) => {
+    const n = L ? num(L[el.dataset.stat]) : null;
+    if (n === null) el.closest('[data-wrap]').hidden = true;
+    else el.textContent = n;
+  });
+  document.querySelectorAll('.stats').forEach((row) => {
+    if (!row.querySelector('[data-wrap]:not([hidden])')) row.hidden = true;
+  });
+  const wings = L && L.wings && typeof L.wings === 'object' ? L.wings : {};
+  document.querySelectorAll('[data-wing]').forEach((el) => {
+    const n = num(wings[el.dataset.wing]);
+    if (n === null) el.hidden = true;
+    else el.textContent = n;
+  });
+
+  // Catalogue date.
+  const g = L && typeof L.generated === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(L.generated) ? L.generated : null;
+  if (g) {
+    const asof = document.getElementById('asof');
+    asof.textContent = 'catalogue ' + g;
+    asof.hidden = false;
+    document.getElementById('foot-asof').textContent = 'Catalogue as of ' + g;
+  }
+
+  // Recently added: only relative links into the two museums.
+  const WING = { built: ['Built', '--built'], conceived: ['Conceived', '--conceived'], forged: ['Forged', '--forged'], qualified: ['Qualified', '--qualified'] };
+  const MUSEUM = { yantra: 'Yantra', prints: 'Made things' };
+  const items = L && Array.isArray(L.newest) ? L.newest : [];
+  const list = document.getElementById('recent-list');
+  let shown = 0;
+  for (const it of items) {
+    if (shown >= 6) break;
+    if (!it || typeof it.title !== 'string' || !it.title.trim()) continue;
+    const museum = it.museum === 'yantra' ? 'yantra' : it.museum === 'prints' ? 'prints' : null;
+    if (!museum) continue;
+    const href = typeof it.href === 'string' && /^(?:prints|yantra)\/[^\s"'<>\\]*$/.test(it.href) ? it.href : museum + '/index.html';
+    const wing = typeof it.wing === 'string' && Object.prototype.hasOwnProperty.call(WING, it.wing) ? WING[it.wing] : null;
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = href;
+    a.style.setProperty('--w', wing ? 'var(' + wing[1] + ')' : museum === 'yantra' ? 'var(--navy)' : 'var(--terra)');
+    const acc = document.createElement('span');
+    acc.className = 'acc';
+    acc.textContent = MUSEUM[museum] + (wing ? ' · ' + wing[0] : '');
+    const t = document.createElement('span');
+    t.className = 't';
+    t.textContent = it.title.trim().slice(0, 120);
+    a.append(acc, t);
+    li.append(a);
+    list.append(li);
+    shown++;
+  }
+  if (shown) document.getElementById('recent').hidden = false;
+})();
+</script>
+</body>
+</html>

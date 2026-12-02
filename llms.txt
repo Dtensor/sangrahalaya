@@ -6,9 +6,9 @@
 
 ## Museums
 
-- [Yantra Sangrahalaya](yantra/): every app, one 3D exhibit each, in seven halls
+- [Yantra Sangrahalaya](yantra/index.html): every app, one 3D exhibit each, in seven halls
   around a rotunda. `#<app-id>` deep-links to an exhibit.
-- [Sangrahalaya](prints/): Built, Conceived, Forged and Qualified wings of framed
+- [Sangrahalaya](prints/index.html): Built, Conceived, Forged and Qualified wings of framed
   plaques; 3D-printed parts stand on pedestals.
 
 ## Notes
