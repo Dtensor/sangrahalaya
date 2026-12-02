@@ -1,0 +1,18 @@
+# Sangrahalaya
+
+> Two walkable 3D museums generated from a personal software estate: every app in
+> its catalogue, and every built, conceived and 3D-printed project. Each exhibit
+> has a plaque; a searchable catalogue view shows the same collection as cards.
+
+## Museums
+
+- [Yantra Sangrahalaya](yantra/): every app, one 3D exhibit each, in seven halls
+  around a rotunda. `#<app-id>` deep-links to an exhibit.
+- [Sangrahalaya](prints/): Built, Conceived, Forged and Qualified wings of framed
+  plaques; 3D-printed parts stand on pedestals.
+
+## Notes
+
+- Rebuilt daily from the live catalogue. A public showcase: launch commands and
+  local links are removed before publishing.
+- Controls: drag to look, W A S D to walk, click an exhibit, Esc to close a plaque.
